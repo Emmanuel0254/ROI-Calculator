@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advertising ROI Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .calculator {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      color: #444;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #28a745;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #218838;
+    }
+    .result {
+      margin-top: 20px;
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .result p {
+      margin: 8px 0;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>ROI Calculator</h2>
+    <label for="spend">Advertising Spend ($)</label>
+    <input type="number" id="spend" placeholder="Enter total ad spend">
+
+    <label for="revenue">Revenue Generated ($)</label>
+    <input type="number" id="revenue" placeholder="Enter campaign revenue">
+
+    <label for="otherCosts">Other Costs ($)</label>
+    <input type="number" id="otherCosts" placeholder="Optional" value="0">
+
+    <button onclick="calculateROI()">Calculate ROI</button>
+
+    <div class="result" id="resultBox" style="display:none;">
+      <p id="roiOutput"></p>
+      <p id="profitOutput"></p>
+      <p id="returnOutput"></p>
+    </div>
+  </div>
+
+  <script>
+    function calculateROI() {
+      let spend = parseFloat(document.getElementById('spend').value);
+      let revenue = parseFloat(document.getElementById('revenue').value);
+      let otherCosts = parseFloat(document.getElementById('otherCosts').value);
+
+      if (isNaN(spend) || isNaN(revenue)) {
+        alert("Please enter valid spend and revenue values.");
+        return;
+      }
+      if (isNaN(otherCosts)) otherCosts = 0;
+
+      let totalCost = spend + otherCosts;
+      let profit = revenue - totalCost;
+      let roi = ((profit / totalCost) * 100).toFixed(2);
+      let returnPerDollar = (revenue / totalCost).toFixed(2);
+
+      document.getElementById('resultBox').style.display = 'block';
+      document.getElementById('roiOutput').innerText = `ROI: ${roi}%`;
+      document.getElementById('profitOutput').innerText = `Profit/Loss: $${profit.toFixed(2)}`;
+      document.getElementById('returnOutput').innerText = `Return per $1 spent: $${returnPerDollar}`;
+    }
+  </script>
+</body>
+</html>
